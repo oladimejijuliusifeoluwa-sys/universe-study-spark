@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The phone app lives in `expo/`; the web app at the root is only its backend plus the pages emails link to. Why: installed phone builds call the backend for months, so screens and server stay separate.
+- Phone screens read and write data only through `expo/lib/store.ts`, which wraps the generated operations in `expo/lib/api.gen.ts`; operations are declared under `src/routes/api/public/`. Why: one typed contract the compatibility check can see.
+- Scores, CBT answers and the leaderboard total are written only by server code (`record_cbt_attempt`); the phone never receives correct answers before a test is submitted. Why: students must not be able to set their own score.
+- CBT rules (question count, difficulty mix, answer spread, pass mark) live as pure functions in `src/lib/cbt.ts` with tests in `src/test/cbt.test.ts`. Why: they are the owner's rules and must stay testable without the AI.
+- AI calls go through `src/lib/ai.server.ts` with the Lovable AI Gateway SDK, loaded inside handlers. Why: prompts and the key stay on the server.
