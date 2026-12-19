@@ -1,7 +1,9 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-grotesque";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -17,7 +19,8 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { SessionProvider } from "../lib/session";
+import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -57,6 +60,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsReady] = useFonts({ BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +75,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsReady) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -86,12 +90,27 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <SessionProvider>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        headerTintColor: palette.light.primaryDeep,
+                        headerTitleStyle: { color: palette.light.foreground },
+                        headerShadowVisible: false,
+                        headerBackButtonDisplayMode: "minimal",
+                        headerStyle: Platform.OS === "web" ? { backgroundColor: palette.light.background } : undefined,
+                        contentStyle: { backgroundColor: palette.light.background },
+                        ...platformStackOptions,
+                      }}
+                    >
+                      <Stack.Screen name="course/[id]" options={{ headerShown: true, title: "Course" }} />
+                      <Stack.Screen name="material/[id]" options={{ headerShown: true, title: "Note" }} />
+                      <Stack.Screen name="post/[id]" options={{ headerShown: true, title: "Comments" }} />
+                      <Stack.Screen name="new-post" options={{ headerShown: true, title: "New post" }} />
+                      <Stack.Screen name="upload" options={{ headerShown: true, title: "Upload PDF" }} />
+                      <Stack.Screen name="edit-profile" options={{ headerShown: true, title: "Edit profile" }} />
+                    </Stack>
+                  </SessionProvider>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

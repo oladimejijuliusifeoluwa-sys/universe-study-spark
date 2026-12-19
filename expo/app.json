@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "UniVerse",
     "slug": "p6486c63466e84aad9c05c334c27cb8e7",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "scheme": "p6486c63466e84aad9c05c334c27cb8e7",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,

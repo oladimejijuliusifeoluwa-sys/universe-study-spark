@@ -10,33 +10,244 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicCoursesRouteImport } from './routes/api/public/courses'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicMaterialUploadRouteImport } from './routes/api/public/material-upload'
+import { Route as ApiPublicMaterialsRouteImport } from './routes/api/public/materials'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicPostsRouteImport } from './routes/api/public/posts'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCoursesIdRouteImport } from './routes/api/public/courses.$id'
+import { Route as ApiPublicMaterialExplainIdRouteImport } from './routes/api/public/material-explain.$id'
+import { Route as ApiPublicMaterialTestsIdRouteImport } from './routes/api/public/material-tests.$id'
+import { Route as ApiPublicMaterialsIdRouteImport } from './routes/api/public/materials.$id'
+import { Route as ApiPublicPostCommentsIdRouteImport } from './routes/api/public/post-comments.$id'
+import { Route as ApiPublicPostLikeIdRouteImport } from './routes/api/public/post-like.$id'
+import { Route as ApiPublicPostsIdRouteImport } from './routes/api/public/posts.$id'
+import { Route as ApiPublicTestSubmitIdRouteImport } from './routes/api/public/test-submit.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCoursesRoute = ApiPublicCoursesRouteImport.update({
+  id: '/api/public/courses',
+  path: '/api/public/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMaterialUploadRoute = ApiPublicMaterialUploadRouteImport.update({
+  id: '/api/public/material-upload',
+  path: '/api/public/material-upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMaterialsRoute = ApiPublicMaterialsRouteImport.update({
+  id: '/api/public/materials',
+  path: '/api/public/materials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPostsRoute = ApiPublicPostsRouteImport.update({
+  id: '/api/public/posts',
+  path: '/api/public/posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCoursesIdRoute = ApiPublicCoursesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCoursesRoute,
+} as any)
+const ApiPublicMaterialExplainIdRoute =
+  ApiPublicMaterialExplainIdRouteImport.update({
+    id: '/api/public/material-explain/$id',
+    path: '/api/public/material-explain/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicMaterialTestsIdRoute =
+  ApiPublicMaterialTestsIdRouteImport.update({
+    id: '/api/public/material-tests/$id',
+    path: '/api/public/material-tests/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicMaterialsIdRoute = ApiPublicMaterialsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicMaterialsRoute,
+} as any)
+const ApiPublicPostCommentsIdRoute = ApiPublicPostCommentsIdRouteImport.update({
+  id: '/api/public/post-comments/$id',
+  path: '/api/public/post-comments/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPostLikeIdRoute = ApiPublicPostLikeIdRouteImport.update({
+  id: '/api/public/post-like/$id',
+  path: '/api/public/post-like/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPostsIdRoute = ApiPublicPostsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicPostsRoute,
+} as any)
+const ApiPublicTestSubmitIdRoute = ApiPublicTestSubmitIdRouteImport.update({
+  id: '/api/public/test-submit/$id',
+  path: '/api/public/test-submit/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
+  '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
+  '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
+  '/api/public/materials/$id': typeof ApiPublicMaterialsIdRoute
+  '/api/public/post-comments/$id': typeof ApiPublicPostCommentsIdRoute
+  '/api/public/post-like/$id': typeof ApiPublicPostLikeIdRoute
+  '/api/public/posts/$id': typeof ApiPublicPostsIdRoute
+  '/api/public/test-submit/$id': typeof ApiPublicTestSubmitIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
+  '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
+  '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
+  '/api/public/materials/$id': typeof ApiPublicMaterialsIdRoute
+  '/api/public/post-comments/$id': typeof ApiPublicPostCommentsIdRoute
+  '/api/public/post-like/$id': typeof ApiPublicPostLikeIdRoute
+  '/api/public/posts/$id': typeof ApiPublicPostsIdRoute
+  '/api/public/test-submit/$id': typeof ApiPublicTestSubmitIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
+  '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
+  '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
+  '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
+  '/api/public/materials/$id': typeof ApiPublicMaterialsIdRoute
+  '/api/public/post-comments/$id': typeof ApiPublicPostCommentsIdRoute
+  '/api/public/post-like/$id': typeof ApiPublicPostLikeIdRoute
+  '/api/public/posts/$id': typeof ApiPublicPostsIdRoute
+  '/api/public/test-submit/$id': typeof ApiPublicTestSubmitIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/courses'
+    | '/api/public/home'
+    | '/api/public/material-upload'
+    | '/api/public/materials'
+    | '/api/public/me'
+    | '/api/public/posts'
+    | '/api/public/profile'
+    | '/api/public/version'
+    | '/api/public/courses/$id'
+    | '/api/public/material-explain/$id'
+    | '/api/public/material-tests/$id'
+    | '/api/public/materials/$id'
+    | '/api/public/post-comments/$id'
+    | '/api/public/post-like/$id'
+    | '/api/public/posts/$id'
+    | '/api/public/test-submit/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/courses'
+    | '/api/public/home'
+    | '/api/public/material-upload'
+    | '/api/public/materials'
+    | '/api/public/me'
+    | '/api/public/posts'
+    | '/api/public/profile'
+    | '/api/public/version'
+    | '/api/public/courses/$id'
+    | '/api/public/material-explain/$id'
+    | '/api/public/material-tests/$id'
+    | '/api/public/materials/$id'
+    | '/api/public/post-comments/$id'
+    | '/api/public/post-like/$id'
+    | '/api/public/posts/$id'
+    | '/api/public/test-submit/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/courses'
+    | '/api/public/home'
+    | '/api/public/material-upload'
+    | '/api/public/materials'
+    | '/api/public/me'
+    | '/api/public/posts'
+    | '/api/public/profile'
+    | '/api/public/version'
+    | '/api/public/courses/$id'
+    | '/api/public/material-explain/$id'
+    | '/api/public/material-tests/$id'
+    | '/api/public/materials/$id'
+    | '/api/public/post-comments/$id'
+    | '/api/public/post-like/$id'
+    | '/api/public/posts/$id'
+    | '/api/public/test-submit/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicCoursesRoute: typeof ApiPublicCoursesRouteWithChildren
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicMaterialUploadRoute: typeof ApiPublicMaterialUploadRoute
+  ApiPublicMaterialsRoute: typeof ApiPublicMaterialsRouteWithChildren
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicPostsRoute: typeof ApiPublicPostsRouteWithChildren
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicMaterialExplainIdRoute: typeof ApiPublicMaterialExplainIdRoute
+  ApiPublicMaterialTestsIdRoute: typeof ApiPublicMaterialTestsIdRoute
+  ApiPublicPostCommentsIdRoute: typeof ApiPublicPostCommentsIdRoute
+  ApiPublicPostLikeIdRoute: typeof ApiPublicPostLikeIdRoute
+  ApiPublicTestSubmitIdRoute: typeof ApiPublicTestSubmitIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +259,170 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/courses': {
+      id: '/api/public/courses'
+      path: '/api/public/courses'
+      fullPath: '/api/public/courses'
+      preLoaderRoute: typeof ApiPublicCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/material-upload': {
+      id: '/api/public/material-upload'
+      path: '/api/public/material-upload'
+      fullPath: '/api/public/material-upload'
+      preLoaderRoute: typeof ApiPublicMaterialUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/materials': {
+      id: '/api/public/materials'
+      path: '/api/public/materials'
+      fullPath: '/api/public/materials'
+      preLoaderRoute: typeof ApiPublicMaterialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/posts': {
+      id: '/api/public/posts'
+      path: '/api/public/posts'
+      fullPath: '/api/public/posts'
+      preLoaderRoute: typeof ApiPublicPostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/courses/$id': {
+      id: '/api/public/courses/$id'
+      path: '/$id'
+      fullPath: '/api/public/courses/$id'
+      preLoaderRoute: typeof ApiPublicCoursesIdRouteImport
+      parentRoute: typeof ApiPublicCoursesRoute
+    }
+    '/api/public/material-explain/$id': {
+      id: '/api/public/material-explain/$id'
+      path: '/api/public/material-explain/$id'
+      fullPath: '/api/public/material-explain/$id'
+      preLoaderRoute: typeof ApiPublicMaterialExplainIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/material-tests/$id': {
+      id: '/api/public/material-tests/$id'
+      path: '/api/public/material-tests/$id'
+      fullPath: '/api/public/material-tests/$id'
+      preLoaderRoute: typeof ApiPublicMaterialTestsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/materials/$id': {
+      id: '/api/public/materials/$id'
+      path: '/$id'
+      fullPath: '/api/public/materials/$id'
+      preLoaderRoute: typeof ApiPublicMaterialsIdRouteImport
+      parentRoute: typeof ApiPublicMaterialsRoute
+    }
+    '/api/public/post-comments/$id': {
+      id: '/api/public/post-comments/$id'
+      path: '/api/public/post-comments/$id'
+      fullPath: '/api/public/post-comments/$id'
+      preLoaderRoute: typeof ApiPublicPostCommentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/post-like/$id': {
+      id: '/api/public/post-like/$id'
+      path: '/api/public/post-like/$id'
+      fullPath: '/api/public/post-like/$id'
+      preLoaderRoute: typeof ApiPublicPostLikeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/posts/$id': {
+      id: '/api/public/posts/$id'
+      path: '/$id'
+      fullPath: '/api/public/posts/$id'
+      preLoaderRoute: typeof ApiPublicPostsIdRouteImport
+      parentRoute: typeof ApiPublicPostsRoute
+    }
+    '/api/public/test-submit/$id': {
+      id: '/api/public/test-submit/$id'
+      path: '/api/public/test-submit/$id'
+      fullPath: '/api/public/test-submit/$id'
+      preLoaderRoute: typeof ApiPublicTestSubmitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface ApiPublicCoursesRouteChildren {
+  ApiPublicCoursesIdRoute: typeof ApiPublicCoursesIdRoute
+}
+
+const ApiPublicCoursesRouteChildren: ApiPublicCoursesRouteChildren = {
+  ApiPublicCoursesIdRoute: ApiPublicCoursesIdRoute,
+}
+
+const ApiPublicCoursesRouteWithChildren =
+  ApiPublicCoursesRoute._addFileChildren(ApiPublicCoursesRouteChildren)
+
+interface ApiPublicMaterialsRouteChildren {
+  ApiPublicMaterialsIdRoute: typeof ApiPublicMaterialsIdRoute
+}
+
+const ApiPublicMaterialsRouteChildren: ApiPublicMaterialsRouteChildren = {
+  ApiPublicMaterialsIdRoute: ApiPublicMaterialsIdRoute,
+}
+
+const ApiPublicMaterialsRouteWithChildren =
+  ApiPublicMaterialsRoute._addFileChildren(ApiPublicMaterialsRouteChildren)
+
+interface ApiPublicPostsRouteChildren {
+  ApiPublicPostsIdRoute: typeof ApiPublicPostsIdRoute
+}
+
+const ApiPublicPostsRouteChildren: ApiPublicPostsRouteChildren = {
+  ApiPublicPostsIdRoute: ApiPublicPostsIdRoute,
+}
+
+const ApiPublicPostsRouteWithChildren = ApiPublicPostsRoute._addFileChildren(
+  ApiPublicPostsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicCoursesRoute: ApiPublicCoursesRouteWithChildren,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicMaterialUploadRoute: ApiPublicMaterialUploadRoute,
+  ApiPublicMaterialsRoute: ApiPublicMaterialsRouteWithChildren,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicPostsRoute: ApiPublicPostsRouteWithChildren,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicMaterialExplainIdRoute: ApiPublicMaterialExplainIdRoute,
+  ApiPublicMaterialTestsIdRoute: ApiPublicMaterialTestsIdRoute,
+  ApiPublicPostCommentsIdRoute: ApiPublicPostCommentsIdRoute,
+  ApiPublicPostLikeIdRoute: ApiPublicPostLikeIdRoute,
+  ApiPublicTestSubmitIdRoute: ApiPublicTestSubmitIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
