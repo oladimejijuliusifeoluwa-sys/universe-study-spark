@@ -19,10 +19,10 @@ export default function SocialScreen() {
   const pad = useTabPadding();
   const c = useThemeColors();
   const [filter, setFilter] = useState<FeedFilter>("school");
-  const [courseCode, setCourseCode] = useState<string | null>(null);
+  const [coursePick, setCoursePick] = useState<string | null>(null);
   const myCourses = useAsync<Course[]>(() => store.courses(profile.faculty, profile.level), `${profile.faculty}-${profile.level}`);
-  const code = courseCode ?? myCourses.data?.[0]?.code ?? null;
-  const feed = useAsync(() => store.posts(filter, profile.school, code), `${filter}-${profile.school}-${code}`);
+  const courseId = coursePick ?? myCourses.data?.[0]?.id ?? null;
+  const feed = useAsync(() => store.posts(filter, filter === "course" ? courseId : null), `${filter}-${profile.school}-${filter === "course" ? courseId : ""}`);
   const { reload, setData } = feed;
 
   useFocusEffect(
@@ -41,7 +41,7 @@ export default function SocialScreen() {
   return (
     <View className="flex-1 bg-background">
       <FlatList
-        data={feed.data ?? []}
+        data={feed.failed ? [] : (feed.data ?? [])}
         keyExtractor={(post) => post.id}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ ...pad, flexGrow: 1 }}
@@ -76,7 +76,7 @@ export default function SocialScreen() {
               {filter === "course" ? (
                 <View className="flex-row flex-wrap gap-stack">
                   {(myCourses.data ?? []).map((course) => (
-                    <Chip key={course.id} label={course.code} selected={course.code === code} onPress={() => setCourseCode(course.code)} />
+                    <Chip key={course.id} label={course.code} selected={course.id === courseId} onPress={() => setCoursePick(course.id)} />
                   ))}
                 </View>
               ) : null}
@@ -84,7 +84,7 @@ export default function SocialScreen() {
           </View>
         }
         ListEmptyComponent={
-          feed.loading ? (
+          feed.loading && !feed.data ? (
             <SkeletonRows />
           ) : feed.failed ? (
             <LoadFailed what="the feed" onRetry={reload} />

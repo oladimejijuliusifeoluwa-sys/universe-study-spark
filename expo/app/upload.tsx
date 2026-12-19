@@ -8,6 +8,7 @@ import { AiWaiting } from "@/components/app/ExplainTab";
 import { BigButton, Icon } from "@/components/app/parts";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
+import { ApiError } from "@/lib/api.gen";
 import { MAX_PDF_BYTES, pdfPickerAvailable, type PickedPdf, pickPdf } from "@/lib/pickPdf";
 import { useSession } from "@/lib/session";
 import { store } from "@/lib/store";
@@ -39,7 +40,7 @@ export default function UploadScreen() {
       const picked = await pickPdf();
       if (!picked) return;
       if (picked.size !== null && picked.size > MAX_PDF_BYTES) {
-        setError("That PDF is larger than 15 MB. Please choose a smaller file.");
+        setError("That PDF is larger than 10 MB. Please choose a smaller file.");
         return;
       }
       setFile(picked);
@@ -55,8 +56,15 @@ export default function UploadScreen() {
     setError(null);
     store.upload({ courseId, title: title.trim(), file }).then(
       ({ id }) => router.replace({ pathname: "/material/[id]", params: { id } }),
-      () => {
-        setError("We could not upload your PDF. Check your network and try again.");
+      (failure) => {
+        const status = failure instanceof ApiError ? failure.status : 0;
+        setError(
+          status === 422
+            ? "That file is not a PDF. Please choose a PDF file."
+            : status === 413
+              ? "That PDF is larger than 10 MB. Please choose a smaller file."
+              : "We could not upload your PDF. Check your network and try again.",
+        );
         setBusy(false);
       },
     );
@@ -107,7 +115,7 @@ export default function UploadScreen() {
                 <Icon name="doc.text.fill" size={28} color={c.primary} />
                 <View className="flex-1">
                   <Text className="text-[17px] font-semibold text-foreground">{file ? file.name : "Choose PDF"}</Text>
-                  <Text className="text-[15px] text-muted-foreground">{file ? "Tap to change" : "Up to 15 MB"}</Text>
+                  <Text className="text-[15px] text-muted-foreground">{file ? "Tap to change" : "Up to 10 MB"}</Text>
                 </View>
               </Pressable>
             ) : (

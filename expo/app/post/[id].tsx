@@ -8,14 +8,12 @@ import { PostCard } from "@/components/app/rows";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { ago } from "@/lib/format";
-import { useSession } from "@/lib/session";
 import { store } from "@/lib/store";
 import { useThemeColors } from "@/lib/theme";
 import { useAsync } from "@/lib/useAsync";
 
 export default function PostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { profile } = useSession();
   const insets = useSafeAreaInsets();
   const c = useThemeColors();
   const thread = useAsync(() => store.post(id), id);
@@ -37,7 +35,7 @@ export default function PostScreen() {
     if (!content) return;
     setBusy(true);
     setFailed(false);
-    store.addComment(id, content, profile).then(
+    store.addComment(id, content).then(
       (comment) => {
         setData((prev) =>
           prev ? { post: { ...prev.post, comment_count: prev.post.comment_count + 1 }, comments: [...prev.comments, comment] } : prev,

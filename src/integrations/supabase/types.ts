@@ -196,7 +196,7 @@ export type Database = {
           extracted_text?: string
           id?: string
           pdf_path: string
-          school: string
+          school?: string
           score_sum?: number
           title: string
           total_sum?: number
@@ -293,7 +293,7 @@ export type Database = {
           created_at?: string
           id?: string
           likes?: number
-          school: string
+          school?: string
           user_id?: string
         }
         Update: {

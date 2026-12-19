@@ -19,6 +19,8 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { Gate } from "../components/app/Gate";
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { SessionProvider } from "../lib/session";
 import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -88,9 +90,11 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
+                <StatusBar style="dark" />
                 <ExpandHost>
+                  <LovableApiGate>
                   <SessionProvider>
+                  <Gate>
                     <Stack
                       screenOptions={{
                         headerShown: false,
@@ -109,8 +113,11 @@ export default function RootLayout() {
                       <Stack.Screen name="new-post" options={{ headerShown: true, title: "New post" }} />
                       <Stack.Screen name="upload" options={{ headerShown: true, title: "Upload PDF" }} />
                       <Stack.Screen name="edit-profile" options={{ headerShown: true, title: "Edit profile" }} />
+                      <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacy policy" }} />
                     </Stack>
+                  </Gate>
                   </SessionProvider>
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

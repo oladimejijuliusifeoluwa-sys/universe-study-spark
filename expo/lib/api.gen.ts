@@ -67,7 +67,7 @@ export function createMaterial(input: CreateMaterialInput): Promise<CreateMateri
 
 export interface CreateMaterialUploadOutput {
   path: string;
-  uploadUrl: string;
+  token: string;
 }
 export function createMaterialUpload(): Promise<CreateMaterialUploadOutput> {
   return api.post<CreateMaterialUploadOutput>(`/api/public/material-upload`);
@@ -193,6 +193,14 @@ export interface GetHomeOutput {
 }
 export function getHome(): Promise<GetHomeOutput> {
   return api.get<GetHomeOutput>(`/api/public/home`);
+}
+
+export interface GetLinksOutput {
+  emailConfirmedUrl: string;
+  resetPasswordUrl: string;
+}
+export function getLinks(): Promise<GetLinksOutput> {
+  return api.get<GetLinksOutput>(`/api/public/links`);
 }
 
 export interface GetMaterialInput {

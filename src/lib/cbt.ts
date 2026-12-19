@@ -9,13 +9,13 @@ export const SHORT_PDF_WORDS = 300;
 export const PASS_PERCENT = 50;
 export const SHORT_PDF_WARNING = "PDF too short, upload longer note for full test";
 
-export interface StoredQuestion {
+export type StoredQuestion = {
   question: string;
   options: Record<OptionKey, string>;
   correct_answer: OptionKey;
   explanation: string;
   difficulty: "easy" | "medium" | "hard";
-}
+};
 
 export function countWords(text: string): number {
   const words = text.trim().match(/\S+/g);

@@ -23,7 +23,7 @@ export default function NewPostScreen() {
   const send = () => {
     setBusy(true);
     setFailed(false);
-    store.createPost(content.trim(), course, profile).then(
+    store.createPost(content.trim(), course).then(
       () => router.back(),
       () => {
         setFailed(true);
@@ -53,7 +53,7 @@ export default function NewPostScreen() {
         <Text className="pb-stack pt-inset text-[17px] font-bold text-foreground">Tag a course (optional)</Text>
         <View className="flex-row flex-wrap gap-stack">
           {(courses.data ?? []).map((c) => (
-            <Chip key={c.id} label={c.code} selected={course === c.code} onPress={() => setCourse(course === c.code ? null : c.code)} />
+            <Chip key={c.id} label={c.code} selected={course === c.id} onPress={() => setCourse(course === c.id ? null : c.id)} />
           ))}
         </View>
         {failed ? <Text className="pt-inset text-[17px] text-destructive">We could not send your post. Please try again.</Text> : null}

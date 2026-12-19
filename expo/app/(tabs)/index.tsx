@@ -1,4 +1,5 @@
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 
 import { Avatar, Bubble, LevelBadge, LoadFailed, SectionTitle, SkeletonRows, useTabPadding } from "@/components/app/parts";
@@ -37,8 +38,15 @@ export default function HomeScreen() {
   const { profile } = useSession();
   const pad = useTabPadding();
   const c = useThemeColors();
-  const home = useAsync(() => store.home(profile.faculty, profile.level), `${profile.faculty}-${profile.level}`);
+  const home = useAsync(() => store.home(), `${profile.faculty}-${profile.level}-${profile.school}`);
   const data = home.data;
+  const { reload } = home;
+
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
+  );
 
   return (
     <View className="flex-1 bg-background">
@@ -91,7 +99,7 @@ export default function HomeScreen() {
                 <Text className="p-inset text-[17px] text-muted-foreground">Take a CBT test to be the first on the board.</Text>
               ) : null}
               {data.leaderboard.map((row, i) => {
-                const me = row.id === profile.id || row.name === profile.name;
+                const me = row.id === profile.id;
                 return (
                   <View key={row.id} className="min-h-[56px] flex-row items-center gap-item px-inset">
                     <Bubble letter={String(i + 1)} size={32} state={i < 3 ? "chosen" : "idle"} />

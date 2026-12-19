@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfirmedRouteImport } from './routes/confirmed'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiPublicCoursesRouteImport } from './routes/api/public/courses'
 import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
 import { Route as ApiPublicMaterialUploadRouteImport } from './routes/api/public/material-upload'
 import { Route as ApiPublicMaterialsRouteImport } from './routes/api/public/materials'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
@@ -32,6 +35,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfirmedRoute = ConfirmedRouteImport.update({
+  id: '/confirmed',
+  path: '/confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCoursesRoute = ApiPublicCoursesRouteImport.update({
   id: '/api/public/courses',
   path: '/api/public/courses',
@@ -40,6 +53,11 @@ const ApiPublicCoursesRoute = ApiPublicCoursesRouteImport.update({
 const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
   id: '/api/public/home',
   path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicMaterialUploadRoute = ApiPublicMaterialUploadRouteImport.update({
@@ -117,8 +135,11 @@ const ApiPublicTestSubmitIdRoute = ApiPublicTestSubmitIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmed': typeof ConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
   '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -136,8 +157,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmed': typeof ConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
   '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -156,8 +180,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/confirmed': typeof ConfirmedRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/material-upload': typeof ApiPublicMaterialUploadRoute
   '/api/public/materials': typeof ApiPublicMaterialsRouteWithChildren
   '/api/public/me': typeof ApiPublicMeRoute
@@ -177,8 +204,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirmed'
+    | '/reset-password'
     | '/api/public/courses'
     | '/api/public/home'
+    | '/api/public/links'
     | '/api/public/material-upload'
     | '/api/public/materials'
     | '/api/public/me'
@@ -196,8 +226,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirmed'
+    | '/reset-password'
     | '/api/public/courses'
     | '/api/public/home'
+    | '/api/public/links'
     | '/api/public/material-upload'
     | '/api/public/materials'
     | '/api/public/me'
@@ -215,8 +248,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/confirmed'
+    | '/reset-password'
     | '/api/public/courses'
     | '/api/public/home'
+    | '/api/public/links'
     | '/api/public/material-upload'
     | '/api/public/materials'
     | '/api/public/me'
@@ -235,8 +271,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfirmedRoute: typeof ConfirmedRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicCoursesRoute: typeof ApiPublicCoursesRouteWithChildren
   ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
   ApiPublicMaterialUploadRoute: typeof ApiPublicMaterialUploadRoute
   ApiPublicMaterialsRoute: typeof ApiPublicMaterialsRouteWithChildren
   ApiPublicMeRoute: typeof ApiPublicMeRoute
@@ -259,6 +298,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confirmed': {
+      id: '/confirmed'
+      path: '/confirmed'
+      fullPath: '/confirmed'
+      preLoaderRoute: typeof ConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/courses': {
       id: '/api/public/courses'
       path: '/api/public/courses'
@@ -271,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/home'
       fullPath: '/api/public/home'
       preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/material-upload': {
@@ -410,8 +470,11 @@ const ApiPublicPostsRouteWithChildren = ApiPublicPostsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfirmedRoute: ConfirmedRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicCoursesRoute: ApiPublicCoursesRouteWithChildren,
   ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
   ApiPublicMaterialUploadRoute: ApiPublicMaterialUploadRoute,
   ApiPublicMaterialsRoute: ApiPublicMaterialsRouteWithChildren,
   ApiPublicMeRoute: ApiPublicMeRoute,

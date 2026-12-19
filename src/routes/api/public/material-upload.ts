@@ -7,16 +7,16 @@ import { requireProfile } from "@/lib/universe-data";
 export const Route = createFileRoute("/api/public/material-upload")({
   server: {
     handlers: apiHandlers(
-      // Step 1 of an upload: a one-time address the phone sends the PDF file to, inside the student's own folder.
+      // Step 1 of an upload: a one-time pass the phone uses to send the PDF file to, inside the student's own folder.
       apiPost({
         name: "createMaterialUpload",
-        output: z.object({ path: z.string(), uploadUrl: z.string() }),
+        output: z.object({ path: z.string(), token: z.string() }),
         handler: async ({ supabase, userId }) => {
           await requireProfile(supabase, userId);
           const path = `${userId}/${crypto.randomUUID()}.pdf`;
           const { data, error } = await supabase.storage.from("materials").createSignedUploadUrl(path);
           if (error) throw error;
-          return { path, uploadUrl: data.signedUrl };
+          return { path, token: data.token };
         },
       }),
     ),

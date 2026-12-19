@@ -3,7 +3,7 @@ import { ActivityIndicator, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
 import { success } from "@/lib/haptics";
-import { store } from "@/lib/store";
+import { aiFailureMessage, store } from "@/lib/store";
 import { useThemeColors } from "@/lib/theme";
 import type { Explanation } from "@/lib/types";
 
@@ -46,11 +46,11 @@ export function ExplainTab({
 }) {
   const [explanation, setExplanation] = useState(initial);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
   const run = () => {
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     store.explain(materialId).then(
       (e) => {
         success();
@@ -58,8 +58,8 @@ export function ExplainTab({
         onExplained(e);
         setBusy(false);
       },
-      () => {
-        setFailed(true);
+      (error) => {
+        setFailed(aiFailureMessage(error, "We could not explain this PDF just now. Please try again."));
         setBusy(false);
       },
     );
@@ -75,7 +75,7 @@ export function ExplainTab({
           in this PDF.
         </Text>
         {failed ? (
-          <Text className="text-[17px] text-destructive">We could not explain this PDF just now. Please try again.</Text>
+          <Text className="text-[17px] leading-[24px] text-destructive">{failed}</Text>
         ) : null}
         <BigButton label={failed ? "Try again" : "Explain This PDF"} onPress={run} />
       </View>

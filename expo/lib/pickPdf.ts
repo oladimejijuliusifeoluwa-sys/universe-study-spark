@@ -12,7 +12,7 @@ export interface PickedPdf {
 /** False on a phone build made before the file picker was added; the app updates itself and it turns true. */
 export const pdfPickerAvailable = Platform.OS === "web" || !!requireOptionalNativeModule("ExpoDocumentPicker");
 
-export const MAX_PDF_BYTES = 15 * 1024 * 1024;
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
 export async function pickPdf(): Promise<PickedPdf | null> {
   if (!pdfPickerAvailable) return null;

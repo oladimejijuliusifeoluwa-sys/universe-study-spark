@@ -11,6 +11,14 @@ const Stored = z.object({
   pidgin: z.array(z.string()),
 });
 
+// The server can reach the file store at another address than phones do, so the link is moved to the public one.
+function publicUrl(signedUrl: string): string {
+  const base = import.meta.env["VITE_SUPABASE_URL"] as string | undefined;
+  if (!base) return signedUrl;
+  const url = new URL(signedUrl);
+  return `${base.replace(/\/+$/, "")}${url.pathname}${url.search}`;
+}
+
 export const Route = createFileRoute("/api/public/materials/$id")({
   server: {
     handlers: apiHandlers(
@@ -45,7 +53,7 @@ export const Route = createFileRoute("/api/public/materials/$id")({
             school: data.school,
             createdAt: new Date(data.created_at).toISOString(),
             attempts: data.attempts_count,
-            pdfUrl: signed.data?.signedUrl ?? null,
+            pdfUrl: signed.data ? publicUrl(signed.data.signedUrl) : null,
             text: data.extracted_text,
             wordCount: data.word_count,
             explanation: saved.success

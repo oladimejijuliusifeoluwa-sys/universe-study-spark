@@ -28,7 +28,7 @@ function Stat({ value, label }: { value: string; label: string }) {
 export default function ProfileScreen() {
   const { profile } = useSession();
   const pad = useTabPadding();
-  const info = useAsync(() => store.profile(profile), profile.id);
+  const info = useAsync(() => store.profile(), profile.id);
   const { reload } = info;
   const data = info.data;
 

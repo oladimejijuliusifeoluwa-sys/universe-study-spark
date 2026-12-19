@@ -4,7 +4,7 @@ import { Pressable, View } from "react-native";
 import { Countdown } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { impact, success, tick } from "@/lib/haptics";
-import { store } from "@/lib/store";
+import { aiFailureMessage, store } from "@/lib/store";
 import { useThemeColors } from "@/lib/theme";
 import { OPTION_KEYS, type OptionKey, type ReviewItem, TEST_MINUTES, type TestPaper, type TestResult } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -79,7 +79,7 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
   const [at, setAt] = useState(0);
   const [endsAt, setEndsAt] = useState<Date>(() => new Date());
   const [result, setResult] = useState<TestResult | null>(null);
-  const [failed, setFailed] = useState<"make" | "mark" | null>(null);
+  const [failed, setFailed] = useState<{ at: "make" | "mark"; message: string } | null>(null);
   const answersRef = useRef(answers);
   answersRef.current = answers;
 
@@ -95,8 +95,8 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
         setResult(null);
         setStage("taking");
       },
-      () => {
-        setFailed("make");
+      (error) => {
+        setFailed({ at: "make", message: aiFailureMessage(error, "We could not make a test from this PDF just now. Please try again.") });
         setStage("idle");
       },
     );
@@ -106,7 +106,7 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
     if (!paper) return;
     setStage("marking");
     setFailed(null);
-    store.submitTest(materialId, paper.test_id, answersRef.current).then(
+    store.submitTest(paper.test_id, answersRef.current).then(
       (r) => {
         if (r.passed) success();
         else impact();
@@ -114,8 +114,8 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
         setStage("result");
         onFinished?.();
       },
-      () => {
-        setFailed("mark");
+      (error) => {
+        setFailed({ at: "mark", message: aiFailureMessage(error, "We could not submit your test. Your answers are kept, please try again.") });
         setStage("taking");
       },
     );
@@ -135,11 +135,9 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
     return (
       <View className="gap-item py-inset">
         <Text className="text-[17px] leading-[24px] text-muted-foreground">
-          20 exam-style questions made only from this PDF. You have {TEST_MINUTES} minutes and you pass with 50%.
+          Exam-style questions made only from this PDF: 20 for a full note. You have {TEST_MINUTES} minutes and you pass with 50%.
         </Text>
-        {failed === "make" ? (
-          <Text className="text-[17px] text-destructive">We could not make a test from this PDF just now. Please try again.</Text>
-        ) : null}
+        {failed?.at === "make" ? <Text className="text-[17px] leading-[24px] text-destructive">{failed.message}</Text> : null}
         <BigButton label={failed ? "Try again" : "Generate CBT Test From This PDF"} onPress={start} />
       </View>
     );
@@ -218,9 +216,7 @@ export function CbtTest({ materialId, onFinished }: { materialId: string; onFini
         ))}
       </View>
 
-      {failed === "mark" ? (
-        <Text className="text-[17px] text-destructive">We could not submit your test. Your answers are kept, please try again.</Text>
-      ) : null}
+      {failed?.at === "mark" ? <Text className="text-[17px] leading-[24px] text-destructive">{failed.message}</Text> : null}
 
       <View className="flex-row gap-item pt-stack">
         <View className="flex-1">
