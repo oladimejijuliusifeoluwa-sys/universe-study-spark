@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "UniVerse: Study Notes & CBT",
+        "subtitle": "Past questions, PDFs, campus f",
+        "description": "Study smarter with the students in your school.\n\nUniVerse brings your course materials, practice tests and campus conversation into one place, so you spend less time hunting for notes and more time learning.\n\nShare and find notes\nPick a course and browse PDF notes shared by other students. Have your own? Upload a PDF, choose the course it belongs to, give it a title, and help your classmates.\n\nTest yourself with CBT\nTake a computer-based test for your course and review your answers afterward. Each course page shows the average CBT score, so you can see how you compare. Your results are collected on your profile after your first test.\n\nStay connected with your school\nPost to the feed, tag a course if you like, and reply to comments from other students. See what people around you are studying and discussing.\n\nYour profile, your control\nKeep your uploaded notes and test scores in one place. Edit your details whenever you want, or delete your account from the profile settings.\n\nOpen UniVerse, pick your courses, and start studying together.",
+        "keywords": [
+          "exam",
+          "university",
+          "college",
+          "quiz",
+          "revision",
+          "pdf",
+          "student",
+          "course",
+          "practice",
+          "learn",
+          "school",
+          "upload"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "UniVerse: Notes, CBT & Campus",
+        "shortDescription": "Share course PDFs, take CBT practice tests and connect with students.",
+        "fullDescription": "UniVerse is a study app made for university students. It gathers class notes, practice tests and school conversation in one place, so preparing for exams feels more organized and a lot less lonely.\n\nFind and share course notes\nBrowse each subject to see PDF notes uploaded by other students. If one has nothing yet, you can be the first to contribute. Uploading takes a moment: choose the course, add a title and attach your PDF file.\n\nPractice with CBT tests\nTake a computer-based test (CBT) to check how well you know the material. When you finish, you can review your answers and learn from your mistakes. Each subject page displays the average score, which gives you a useful benchmark, and your own results build up on your profile.\n\nJoin the campus feed\nShare a post with students from your school and tag a course so the right people see it. Open any post to read comments and add your own reply. It is an easy way to ask questions, swap tips and stay in touch with classmates.\n\nA profile that tracks your progress\nYour profile keeps the notes you have shared and the scores from your tests together. You can update your details at any time, read the privacy policy in the app, and delete your account whenever you choose.\n\nWhy students like it\n- Organization by subject that keeps materials easy to find\n- PDF sharing between classmates\n- Practice tests with answer review\n- Average scores that show where you stand\n- A school feed with posts and comments\n\nDownload UniVerse, set up your profile and start studying alongside your classmates."
+      }
+    }
+  }
+}
