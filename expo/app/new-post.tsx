@@ -24,7 +24,7 @@ export default function NewPostScreen() {
     setBusy(true);
     setFailed(false);
     store.createPost(content.trim(), course).then(
-      () => router.back(),
+      () => (router.canGoBack() ? router.back() : router.replace("/social")),
       () => {
         setFailed(true);
         setBusy(false);

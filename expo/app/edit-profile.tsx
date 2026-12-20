@@ -34,7 +34,7 @@ export default function EditProfileScreen() {
             setBusy(true);
             setError(null);
             saveProfile(fields).then(
-              () => router.back(),
+              () => (router.canGoBack() ? router.back() : router.replace("/profile")),
               () => {
                 setError("We could not save your profile. Please try again.");
                 setBusy(false);
