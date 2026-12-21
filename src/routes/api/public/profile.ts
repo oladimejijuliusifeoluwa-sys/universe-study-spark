@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
 import { Attempt, Material, Profile } from "@/lib/api-schemas/universe";
-import { listMaterials, requireProfile } from "@/lib/universe-data";
+import { listMaterials, requireProfile, serverDb } from "@/lib/universe-data";
 
 export const Route = createFileRoute("/api/public/profile")({
   server: {
@@ -19,10 +19,11 @@ export const Route = createFileRoute("/api/public/profile")({
         }),
         handler: async ({ supabase, userId }) => {
           const profile = await requireProfile(supabase, userId);
+          const admin = await serverDb();
           const [uploads, uploadsCount, ahead, attempts] = await Promise.all([
-            listMaterials(supabase, { uploadedBy: userId, limit: 50 }),
+            listMaterials({ uploadedBy: userId, limit: 50 }),
             supabase.from("materials").select("id", { count: "exact", head: true }).eq("uploaded_by", userId),
-            supabase
+            admin
               .from("profiles")
               .select("id", { count: "exact", head: true })
               .eq("school", profile.school)

@@ -36,3 +36,4 @@ use the editor.
 - Scores, CBT answers and the leaderboard total are written only by server code (`record_cbt_attempt`); the phone never receives correct answers before a test is submitted. Why: students must not be able to set their own score.
 - CBT rules (question count, difficulty mix, answer spread, pass mark) live as pure functions in `src/lib/cbt.ts` with tests in `src/test/cbt.test.ts`. Why: they are the owner's rules and must stay testable without the AI.
 - AI calls go through `src/lib/ai.server.ts` with the Lovable AI Gateway SDK, loaded inside handlers. Why: prompts and the key stay on the server.
+- Students can read only their own profile, comments and PDF files directly; other students' names, comments and PDF links are read in server operations through `serverDb()` in `src/lib/universe-data.ts`, returning only what the screen shows. Why: signed-in accounts must not be able to dump everyone's data from the database or file store.

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/courses/$id")({
         handler: async ({ input, supabase }) => {
           const [courses, materials] = await Promise.all([
             listCoursesWithStats(supabase, { id: input.id }),
-            listMaterials(supabase, { courseId: input.id, limit: 100 }),
+            listMaterials({ courseId: input.id, limit: 100 }),
           ]);
           const course = courses[0];
           if (!course) throw apiError(404, "Course not found");

@@ -15,6 +15,13 @@
       "when": 1797685862903,
       "tag": "0001_school_defaults",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797851422002,
+      "tag": "0002_own_rows_only_direct_reads",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,5 @@
-// Queries the phone's operations share. Every one runs as the signed-in student, so row-level security applies.
+// Queries the phone's operations share. A student's own rows are read as that student, under row-level security.
+// Other students' names, comments and files are closed to direct reads, so those come through serverDb().
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/integrations/supabase/types";
@@ -6,6 +7,15 @@ import type { Database } from "@/integrations/supabase/types";
 import { apiError } from "./api-route";
 
 type Db = SupabaseClient<Database>;
+
+/**
+ * The privileged client, for reads that include other students' names, comments or files.
+ * Call it only inside an operation, where the caller's sign-in is already verified, and return only what the screen shows.
+ */
+export async function serverDb(): Promise<Db> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return supabaseAdmin;
+}
 
 const MATERIAL_COLS =
   "id, course_id, title, school, created_at, attempts_count, courses!materials_course_id_fkey(code, title), profiles!materials_uploaded_by_fkey(name)" as const;
@@ -23,10 +33,9 @@ export interface MaterialOut {
 }
 
 export async function listMaterials(
-  supabase: Db,
   where: { courseId?: string; uploadedBy?: string; trending?: boolean; limit: number },
 ): Promise<MaterialOut[]> {
-  let query = supabase.from("materials").select(MATERIAL_COLS);
+  let query = (await serverDb()).from("materials").select(MATERIAL_COLS);
   if (where.courseId) query = query.eq("course_id", where.courseId);
   if (where.uploadedBy) query = query.eq("uploaded_by", where.uploadedBy);
   if (where.trending) query = query.order("attempts_count", { ascending: false });
@@ -106,7 +115,7 @@ export async function listPostRows(
   supabase: Db,
   where: { school?: string; courseId?: string; id?: string; limit: number },
 ): Promise<PostOut[]> {
-  let query = supabase.from("posts").select(POST_COLS);
+  let query = (await serverDb()).from("posts").select(POST_COLS);
   if (where.school) query = query.eq("school", where.school);
   if (where.courseId) query = query.eq("course_id", where.courseId);
   if (where.id) query = query.eq("id", where.id);

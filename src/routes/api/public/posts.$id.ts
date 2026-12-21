@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { apiError, apiGet, apiHandlers } from "@/lib/api-route";
 import { Comment, Post } from "@/lib/api-schemas/universe";
-import { listPostRows } from "@/lib/universe-data";
+import { listPostRows, requireProfile, serverDb } from "@/lib/universe-data";
 
 export const Route = createFileRoute("/api/public/posts/$id")({
   server: {
@@ -12,10 +12,12 @@ export const Route = createFileRoute("/api/public/posts/$id")({
         name: "getPost",
         input: z.object({ id: z.uuid() }),
         output: z.object({ post: Post, comments: z.array(Comment) }),
-        handler: async ({ input, supabase }) => {
+        handler: async ({ input, supabase, userId }) => {
+          await requireProfile(supabase, userId);
+          const admin = await serverDb();
           const [posts, comments] = await Promise.all([
             listPostRows(supabase, { id: input.id, limit: 1 }),
-            supabase
+            admin
               .from("comments")
               .select("id, content, created_at, profiles!comments_user_id_fkey(name, avatar_url, school, level)")
               .eq("post_id", input.id)

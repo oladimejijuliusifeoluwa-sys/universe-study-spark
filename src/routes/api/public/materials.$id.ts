@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 
 import { apiError, apiGet, apiHandlers } from "@/lib/api-route";
 import { Explanation, Material } from "@/lib/api-schemas/universe";
+import { requireProfile, serverDb } from "@/lib/universe-data";
 
 const Stored = z.object({
   summary: z.string(),
@@ -31,8 +32,10 @@ export const Route = createFileRoute("/api/public/materials/$id")({
           wordCount: z.number(),
           explanation: Explanation.nullable(),
         }),
-        handler: async ({ input, supabase }) => {
-          const { data, error } = await supabase
+        handler: async ({ input, supabase, userId }) => {
+          await requireProfile(supabase, userId);
+          const admin = await serverDb();
+          const { data, error } = await admin
             .from("materials")
             .select(
               "id, course_id, title, school, created_at, attempts_count, pdf_path, extracted_text, word_count, explanation, courses!materials_course_id_fkey(code, title), profiles!materials_uploaded_by_fkey(name)",
@@ -41,7 +44,8 @@ export const Route = createFileRoute("/api/public/materials/$id")({
             .maybeSingle();
           if (error) throw error;
           if (!data) throw apiError(404, "Note not found");
-          const signed = await supabase.storage.from("materials").createSignedUrl(data.pdf_path, 3600);
+          // Students cannot open each other's files directly; the link lasts an hour and is made only for a note that exists.
+          const signed = await admin.storage.from("materials").createSignedUrl(data.pdf_path, 3600);
           const saved = Stored.safeParse(data.explanation);
           return {
             id: data.id,
