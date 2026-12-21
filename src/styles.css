@@ -47,6 +47,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -75,26 +79,29 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 1rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
+  --foreground: oklch(0.219 0.033 156.8);
+  --card: oklch(0.972 0.01 155.1);
+  --card-foreground: oklch(0.219 0.033 156.8);
+  --popover: oklch(1 0 0);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.627 0.17 149);
+  --primary: oklch(0.627 0.17 149.2);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --primary-deep: oklch(0.527 0.137 150.1);
+  --badge: oklch(0.861 0.173 91.9);
+  --badge-foreground: oklch(0.286 0.064 53.8);
+  --secondary: oklch(0.952 0.014 155.6);
+  --secondary-foreground: oklch(0.219 0.033 156.8);
+  --muted: oklch(0.952 0.014 155.6);
+  --muted-foreground: oklch(0.476 0.031 158.6);
+  --accent: oklch(0.952 0.014 155.6);
+  --accent-foreground: oklch(0.219 0.033 156.8);
+  --destructive: oklch(0.535 0.203 27.6);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.017 156.9);
+  --input: oklch(0.92 0.017 156.9);
+  --ring: oklch(0.627 0.17 149.2);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
