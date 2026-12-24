@@ -10,8 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConfirmedRouteImport } from './routes/confirmed'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedEditProfileRouteImport } from './routes/_authenticated/edit-profile'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedSocialRouteImport } from './routes/_authenticated/social'
+import { Route as AuthenticatedUploadRouteImport } from './routes/_authenticated/upload'
+import { Route as AuthenticatedCoursesIndexRouteImport } from './routes/_authenticated/courses.index'
+import { Route as AuthenticatedCoursesIdRouteImport } from './routes/_authenticated/courses.$id'
+import { Route as AuthenticatedMaterialIdRouteImport } from './routes/_authenticated/material.$id'
+import { Route as AuthenticatedPostIdRouteImport } from './routes/_authenticated/post.$id'
 import { Route as ApiPublicCoursesRouteImport } from './routes/api/public/courses'
 import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
@@ -35,15 +47,76 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConfirmedRoute = ConfirmedRouteImport.update({
   id: '/confirmed',
   path: '/confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedEditProfileRoute =
+  AuthenticatedEditProfileRouteImport.update({
+    id: '/edit-profile',
+    path: '/edit-profile',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSocialRoute = AuthenticatedSocialRouteImport.update({
+  id: '/social',
+  path: '/social',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUploadRoute = AuthenticatedUploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCoursesIndexRoute =
+  AuthenticatedCoursesIndexRouteImport.update({
+    id: '/courses/',
+    path: '/courses/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCoursesIdRoute = AuthenticatedCoursesIdRouteImport.update({
+  id: '/courses/$id',
+  path: '/courses/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMaterialIdRoute = AuthenticatedMaterialIdRouteImport.update({
+  id: '/material/$id',
+  path: '/material/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPostIdRoute = AuthenticatedPostIdRouteImport.update({
+  id: '/post/$id',
+  path: '/post/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicCoursesRoute = ApiPublicCoursesRouteImport.update({
   id: '/api/public/courses',
@@ -135,8 +208,18 @@ const ApiPublicTestSubmitIdRoute = ApiPublicTestSubmitIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/confirmed': typeof ConfirmedRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/edit-profile': typeof AuthenticatedEditProfileRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/social': typeof AuthenticatedSocialRoute
+  '/upload': typeof AuthenticatedUploadRoute
+  '/courses/$id': typeof AuthenticatedCoursesIdRoute
+  '/material/$id': typeof AuthenticatedMaterialIdRoute
+  '/post/$id': typeof AuthenticatedPostIdRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/links': typeof ApiPublicLinksRoute
@@ -146,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/courses/': typeof AuthenticatedCoursesIndexRoute
   '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
   '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
   '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
@@ -157,8 +241,18 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/confirmed': typeof ConfirmedRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/edit-profile': typeof AuthenticatedEditProfileRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/social': typeof AuthenticatedSocialRoute
+  '/upload': typeof AuthenticatedUploadRoute
+  '/courses/$id': typeof AuthenticatedCoursesIdRoute
+  '/material/$id': typeof AuthenticatedMaterialIdRoute
+  '/post/$id': typeof AuthenticatedPostIdRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/links': typeof ApiPublicLinksRoute
@@ -168,6 +262,7 @@ export interface FileRoutesByTo {
   '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/courses': typeof AuthenticatedCoursesIndexRoute
   '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
   '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
   '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
@@ -180,8 +275,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/confirmed': typeof ConfirmedRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/edit-profile': typeof AuthenticatedEditProfileRoute
+  '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/social': typeof AuthenticatedSocialRoute
+  '/_authenticated/upload': typeof AuthenticatedUploadRoute
+  '/_authenticated/courses/$id': typeof AuthenticatedCoursesIdRoute
+  '/_authenticated/material/$id': typeof AuthenticatedMaterialIdRoute
+  '/_authenticated/post/$id': typeof AuthenticatedPostIdRoute
   '/api/public/courses': typeof ApiPublicCoursesRouteWithChildren
   '/api/public/home': typeof ApiPublicHomeRoute
   '/api/public/links': typeof ApiPublicLinksRoute
@@ -191,6 +297,7 @@ export interface FileRoutesById {
   '/api/public/posts': typeof ApiPublicPostsRouteWithChildren
   '/api/public/profile': typeof ApiPublicProfileRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/_authenticated/courses/': typeof AuthenticatedCoursesIndexRoute
   '/api/public/courses/$id': typeof ApiPublicCoursesIdRoute
   '/api/public/material-explain/$id': typeof ApiPublicMaterialExplainIdRoute
   '/api/public/material-tests/$id': typeof ApiPublicMaterialTestsIdRoute
@@ -204,8 +311,18 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/confirmed'
+    | '/privacy'
     | '/reset-password'
+    | '/edit-profile'
+    | '/home'
+    | '/profile'
+    | '/social'
+    | '/upload'
+    | '/courses/$id'
+    | '/material/$id'
+    | '/post/$id'
     | '/api/public/courses'
     | '/api/public/home'
     | '/api/public/links'
@@ -215,6 +332,7 @@ export interface FileRouteTypes {
     | '/api/public/posts'
     | '/api/public/profile'
     | '/api/public/version'
+    | '/courses/'
     | '/api/public/courses/$id'
     | '/api/public/material-explain/$id'
     | '/api/public/material-tests/$id'
@@ -226,8 +344,18 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/confirmed'
+    | '/privacy'
     | '/reset-password'
+    | '/edit-profile'
+    | '/home'
+    | '/profile'
+    | '/social'
+    | '/upload'
+    | '/courses/$id'
+    | '/material/$id'
+    | '/post/$id'
     | '/api/public/courses'
     | '/api/public/home'
     | '/api/public/links'
@@ -237,6 +365,7 @@ export interface FileRouteTypes {
     | '/api/public/posts'
     | '/api/public/profile'
     | '/api/public/version'
+    | '/courses'
     | '/api/public/courses/$id'
     | '/api/public/material-explain/$id'
     | '/api/public/material-tests/$id'
@@ -248,8 +377,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/confirmed'
+    | '/privacy'
     | '/reset-password'
+    | '/_authenticated/edit-profile'
+    | '/_authenticated/home'
+    | '/_authenticated/profile'
+    | '/_authenticated/social'
+    | '/_authenticated/upload'
+    | '/_authenticated/courses/$id'
+    | '/_authenticated/material/$id'
+    | '/_authenticated/post/$id'
     | '/api/public/courses'
     | '/api/public/home'
     | '/api/public/links'
@@ -259,6 +399,7 @@ export interface FileRouteTypes {
     | '/api/public/posts'
     | '/api/public/profile'
     | '/api/public/version'
+    | '/_authenticated/courses/'
     | '/api/public/courses/$id'
     | '/api/public/material-explain/$id'
     | '/api/public/material-tests/$id'
@@ -271,7 +412,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   ConfirmedRoute: typeof ConfirmedRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicCoursesRoute: typeof ApiPublicCoursesRouteWithChildren
   ApiPublicHomeRoute: typeof ApiPublicHomeRoute
@@ -298,11 +442,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/confirmed': {
       id: '/confirmed'
       path: '/confirmed'
       fullPath: '/confirmed'
       preLoaderRoute: typeof ConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -311,6 +476,69 @@ declare module '@tanstack/react-router' {
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/edit-profile': {
+      id: '/_authenticated/edit-profile'
+      path: '/edit-profile'
+      fullPath: '/edit-profile'
+      preLoaderRoute: typeof AuthenticatedEditProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/social': {
+      id: '/_authenticated/social'
+      path: '/social'
+      fullPath: '/social'
+      preLoaderRoute: typeof AuthenticatedSocialRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/upload': {
+      id: '/_authenticated/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof AuthenticatedUploadRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/courses/': {
+      id: '/_authenticated/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof AuthenticatedCoursesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/courses/$id': {
+      id: '/_authenticated/courses/$id'
+      path: '/courses/$id'
+      fullPath: '/courses/$id'
+      preLoaderRoute: typeof AuthenticatedCoursesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/material/$id': {
+      id: '/_authenticated/material/$id'
+      path: '/material/$id'
+      fullPath: '/material/$id'
+      preLoaderRoute: typeof AuthenticatedMaterialIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/post/$id': {
+      id: '/_authenticated/post/$id'
+      path: '/post/$id'
+      fullPath: '/post/$id'
+      preLoaderRoute: typeof AuthenticatedPostIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/courses': {
       id: '/api/public/courses'
@@ -434,6 +662,33 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEditProfileRoute: typeof AuthenticatedEditProfileRoute
+  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSocialRoute: typeof AuthenticatedSocialRoute
+  AuthenticatedUploadRoute: typeof AuthenticatedUploadRoute
+  AuthenticatedCoursesIdRoute: typeof AuthenticatedCoursesIdRoute
+  AuthenticatedMaterialIdRoute: typeof AuthenticatedMaterialIdRoute
+  AuthenticatedPostIdRoute: typeof AuthenticatedPostIdRoute
+  AuthenticatedCoursesIndexRoute: typeof AuthenticatedCoursesIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEditProfileRoute: AuthenticatedEditProfileRoute,
+  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSocialRoute: AuthenticatedSocialRoute,
+  AuthenticatedUploadRoute: AuthenticatedUploadRoute,
+  AuthenticatedCoursesIdRoute: AuthenticatedCoursesIdRoute,
+  AuthenticatedMaterialIdRoute: AuthenticatedMaterialIdRoute,
+  AuthenticatedPostIdRoute: AuthenticatedPostIdRoute,
+  AuthenticatedCoursesIndexRoute: AuthenticatedCoursesIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 interface ApiPublicCoursesRouteChildren {
   ApiPublicCoursesIdRoute: typeof ApiPublicCoursesIdRoute
 }
@@ -470,7 +725,10 @@ const ApiPublicPostsRouteWithChildren = ApiPublicPostsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   ConfirmedRoute: ConfirmedRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicCoursesRoute: ApiPublicCoursesRouteWithChildren,
   ApiPublicHomeRoute: ApiPublicHomeRoute,

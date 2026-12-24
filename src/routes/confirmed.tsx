@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/confirmed")({
   head: () => ({
@@ -20,7 +22,12 @@ function Confirmed() {
     <main className="bg-background flex min-h-screen items-center justify-center px-6">
       <div className="max-w-md text-center">
         <h1 className="text-foreground text-3xl font-bold">Your email is confirmed</h1>
-        <p className="text-muted-foreground mt-3 text-lg">Open the UniVerse app on your phone and log in.</p>
+        <p className="text-muted-foreground mt-3 text-lg">Log in here, or open the UniVerse app on your phone and log in.</p>
+        <Button asChild size="big" className="mt-6">
+          <Link to="/auth" search={{ mode: "login" }}>
+            Log in
+          </Link>
+        </Button>
       </div>
     </main>
   );

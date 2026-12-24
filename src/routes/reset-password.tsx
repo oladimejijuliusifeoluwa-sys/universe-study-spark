@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,12 @@ function ResetPassword() {
         {done ? (
           <div className="text-center">
             <h1 className="text-foreground text-3xl font-bold">Password changed</h1>
-            <p className="text-muted-foreground mt-3 text-lg">Open the UniVerse app and log in with your new password.</p>
+            <p className="text-muted-foreground mt-3 text-lg">Log in here or in the UniVerse app with your new password.</p>
+            <Button asChild size="big" className="mt-6">
+              <Link to="/auth" search={{ mode: "login" }}>
+                Log in
+              </Link>
+            </Button>
           </div>
         ) : ready ? (
           <form onSubmit={submit} className="space-y-4">
@@ -83,7 +88,7 @@ function ResetPassword() {
           <div className="text-center">
             <h1 className="text-foreground text-2xl font-bold">Open this page from your email</h1>
             <p className="text-muted-foreground mt-3">
-              Tap the reset link we emailed you. If it has expired, ask for a new one in the UniVerse app.
+              Tap the reset link we emailed you. If it has expired, ask for a new one from the log in page.
             </p>
           </div>
         )}
